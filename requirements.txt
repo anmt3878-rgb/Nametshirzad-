@@ -1,2 +1,2 @@
-fastmcp
-google-genai
+fastmcp>=2.0.0
+google-genai>=1.0.0
