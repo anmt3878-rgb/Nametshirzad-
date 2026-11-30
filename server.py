@@ -6,22 +6,22 @@ mcp = FastMCP("Gemini Bridge")
 
 @mcp.tool()
 def ask_gemini(question: str) -> str:
-"""Ask Google Gemini a question and return its answer."""
+"""Ask Gemini a question and return the answer."""
 
 api_key = os.getenv("GEMINI_API_KEY")
 
 if not api_key:
-    return "Error: Gemini API Key is missing!"
+    return "Gemini API Key is missing!"
 
 try:
     client = genai.Client(api_key=api_key)
 
     response = client.models.generate_content(
         model="gemini-3.8-flash",
-        contents=question,
+        contents=question
     )
 
-    return response.text or "Gemini returned an empty response."
+    return response.text or "Empty response from Gemini."
 
 except Exception as e:
     return f"Gemini Error: {str(e)}"
@@ -31,5 +31,5 @@ mcp.run(
 transport="http",
 host="0.0.0.0",
 port=int(os.getenv("PORT", 8000)),
-path="/mcp",
+path="/mcp"
 )
